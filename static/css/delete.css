@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 0 !important;
+}
+
+body {
+    background: linear-gradient(135deg, #09090b 0%, #18181b 60%, #262005 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #ffffff;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.delete-wrapper {
+    width: 100%;
+    max-width: 440px;
+    background-color: #111114;
+    border: 2px solid #ffdd00;
+    border-top: 8px solid #ffdd00;
+    box-shadow: 12px 12px 0px #ff4444;
+}
+
+.delete-header {
+    position: relative;
+    background-color: #ffdd00;
+    padding: 22px 28px;
+    color: #09090b;
+    text-align: center;
+    overflow: hidden;
+}
+
+.delete-header::after {
+    content: "SV";
+    position: absolute;
+    right: 10px;
+    top: -15px;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 90px;
+    font-style: italic;
+    color: rgba(9, 9, 11, 0.15);
+    pointer-events: none;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #09090b;
+    color: #ffdd00;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 10px;
+    font-style: italic;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+}
+
+.delete-header h1 {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 25px;
+    font-style: italic;
+    text-transform: uppercase;
+}
+
+.delete-body {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    text-align: center;
+}
+
+.warning-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #e4e4e7;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-confirm {
+    width: 100%;
+    background-color: #ff4444;
+    color: #09090b;
+    border: none;
+    padding: 15px;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 15px;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    clip-path: polygon(4% 0, 100% 0, 96% 100%, 0% 100%);
+}
+
+.btn-confirm:hover {
+    background-color: #ffffff;
+}
+
+.btn-back {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background-color: #09090b;
+    border: 1px solid #ffdd00;
+    color: #ffdd00;
+    text-decoration: none;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 12px;
+    font-style: italic;
+    text-transform: uppercase;
+    clip-path: polygon(4% 0, 100% 0, 96% 100%, 0% 100%);
+}
+
+.btn-back:hover {
+    background-color: #ffdd00;
+    color: #09090b;
+}

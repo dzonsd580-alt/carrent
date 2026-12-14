@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 0 !important;
+}
+
+body {
+    background: linear-gradient(135deg, #09090b 0%, #18181b 60%, #262005 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #ffffff;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 480px;
+    background-color: #111114;
+    border: 2px solid #ffdd00;
+    border-top: 8px solid #ffdd00;
+    box-shadow: 12px 12px 0px #ffdd00;
+}
+
+.form-header {
+    position: relative;
+    background-color: #ffdd00;
+    padding: 22px 28px;
+    color: #09090b;
+    overflow: hidden;
+}
+
+.form-header::after {
+    content: "SV";
+    position: absolute;
+    right: 12px;
+    top: -15px;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 95px;
+    font-style: italic;
+    color: rgba(9, 9, 11, 0.15);
+    pointer-events: none;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #09090b;
+    color: #ffdd00;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 10px;
+    font-style: italic;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+}
+
+.form-header h1 {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 26px;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cyber-form {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 11px;
+    font-style: italic;
+    color: #ffdd00;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-group input[type="text"],
+.input-group input[type="number"],
+.input-group select {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #09090b;
+    border: 1px solid #3f3f46;
+    border-left: 4px solid #ffdd00;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    outline: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.input-group input[type="text"]:focus,
+.input-group input[type="number"]:focus,
+.input-group select:focus {
+    border-color: #ffdd00;
+    background-color: #18181b;
+}
+
+.input-group select option {
+    background-color: #09090b;
+    color: #ffffff;
+}
+
+/* Воздухозаборник для фото */
+.file-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 18px 12px;
+    border: 2px dashed #ffdd00;
+    background: repeating-linear-gradient(-45deg, #09090b 0px, #09090b 8px, #141418 8px, #141418 16px);
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+}
+
+.file-dropzone:hover {
+    background: rgba(255, 221, 0, 0.12);
+}
+
+.drop-icon {
+    font-size: 20px;
+}
+
+.drop-text {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 12px;
+    font-style: italic;
+    color: #ffdd00;
+    text-transform: uppercase;
+}
+
+.drop-hint {
+    font-size: 11px;
+    color: #a1a1aa;
+    font-weight: 700;
+}
+
+.file-dropzone .file-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn-save {
+    width: 100%;
+    background-color: #ffdd00;
+    color: #09090b;
+    border: none;
+    padding: 15px;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 15px;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    clip-path: polygon(4% 0, 100% 0, 96% 100%, 0% 100%);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-save:hover {
+    background-color: #ffffff;
+    transform: translateX(3px);
+}
+
+.btn-back {
+    display: block;
+    text-align: center;
+    padding: 11px;
+    background-color: #09090b;
+    border: 1px solid #3f3f46;
+    color: #a1a1aa;
+    text-decoration: none;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 12px;
+    font-style: italic;
+    text-transform: uppercase;
+    clip-path: polygon(4% 0, 100% 0, 96% 100%, 0% 100%);
+}
+
+.btn-back:hover {
+    border-color: #ffdd00;
+    color: #ffdd00;
+}

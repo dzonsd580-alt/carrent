@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentCar — Update Client</title>
+    <link rel="stylesheet" href="{% static 'css/update.css' %}">
+</head>
+<body>
+    <div class="form-wrapper">
+        <div class="form-header">
+            <span class="tag">EDIT RECORD</span>
+            <h1>Update Client</h1>
+        </div>
+
+        <form method="post" class="cyber-form" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label>First Name</label>
+                <input type="text" name="first_name" value="{{ customer.first_name }}">
+            </div>
+
+            <div class="input-group">
+                <label>Last Name</label>
+                <input type="text" name="last_name" value="{{ customer.last_name }}">
+            </div>
+
+            <div class="input-group">
+                <label>For how much days</label>
+                <input type="number" name="days" value="{{ customer.days }}" required>
+            </div>
+
+            <div class="input-group">
+                <label>Select Car</label>
+                <select name="car_id" required>
+                    <option value="{{ customer.car.id }}" selected>{{ customer.car.name }}</option>
+                    {% for c in car %}
+                        {% if c.id != customer.car.id %}
+                            <option value="{{ c.id }}">{{ c.name }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Client / Car Photo</label>
+                <div class="photo-box">
+                    <div class="current-photo">
+                        {% if customer.photo %}
+                            <img src="{{ customer.photo.url }}" alt="Photo">
+                        {% else %}
+                            <span class="empty-tag">NO PHOTO</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="file-dropzone">
+                        <span class="drop-icon">⚡</span>
+                        <span class="drop-text">Click or drop new photo</span>
+                        <input type="file" name="photo" accept="image/*" class="file-input">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-save">Save Changes</button>
+                <a href="{% url 'home' %}" class="btn-back">Back</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

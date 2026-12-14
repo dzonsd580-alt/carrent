@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentCar — Garage SV</title>
+    <link rel="stylesheet" href="{% static 'css/garage.css' %}">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка в стиле двери Lamborghini Diablo SV -->
+        <div class="header-bar">
+            <div>
+                <span class="tag">DIABLO SV FLEET</span>
+                <h1>Garage / Cars</h1>
+            </div>
+            <a href="{% url 'home' %}" class="btn-back-home">← Back to Clients</a>
+        </div>
+
+        <!-- Форма добавления тачки (отправляет POST на маршрут addtogg) -->
+        <form method="post" action="{% url 'addtogg' %}" class="add-car-bar">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="ENTER CAR MODEL (E.G. LAMBORGHINI DIABLO SV)" required>
+            <button type="submit" class="btn-add-car">+ ADD CAR</button>
+        </form>
+
+        <!-- Таблица всех тачек в гараже -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Car Model</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in cars %}
+                    <tr>
+                        <td><span class="id-badge">{{ c.pk }}</span></td>
+                        <td class="car-name">{{ c.name }}</td>
+                        <td>
+                            <form method="post" action="{% url 'delete_car' c.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="empty-row">Garage is empty. Add your first supercar above!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentCar — New Client</title>
+    <link rel="stylesheet" href="{% static 'css/add.css' %}">
+</head>
+<body>
+    <div class="form-wrapper">
+        <div class="form-header">
+            <span class="tag">NEW BOOKING</span>
+            <h1>Add Client</h1>
+        </div>
+
+        <form method="post" class="cyber-form" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label>First Name</label>
+                <input type="text" name="first_name" placeholder="Enter your name">
+            </div>
+
+            <div class="input-group">
+                <label>Last Name</label>
+                <input type="text" name="last_name" placeholder="Enter your last name">
+            </div>
+
+            <div class="input-group">
+                <label>For how much days</label>
+                <input type="number" name="days" placeholder="Enter number of days" required>
+            </div>
+
+            <div class="input-group">
+                <label>Select Car</label>
+                <select name="car_id" required>
+                    <option value="">Choose car</option>
+                    {% for c in car %}
+                        <option value="{{ c.id }}">{{ c.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Client / Car Photo</label>
+                <div class="file-dropzone">
+                    <span class="drop-icon">⚡</span>
+                    <span class="drop-text">Click or drop photo here</span>
+                    <span class="drop-hint">PNG, JPG, WEBP</span>
+                    <input type="file" name="photo" accept="image/*" class="file-input">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-save">Save Client</button>
+                <a href="{% url 'home' %}" class="btn-back">Back</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

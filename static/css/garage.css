@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 0 !important;
+}
+
+body {
+    background: linear-gradient(135deg, #09090b 0%, #18181b 60%, #262005 100%);
+    background-image: 
+        repeating-linear-gradient(-45deg, rgba(250, 204, 21, 0.03) 0px, rgba(250, 204, 21, 0.03) 2px, transparent 2px, transparent 10px),
+        linear-gradient(135deg, #09090b 0%, #141417 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #ffffff;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Шапка Diablo SV */
+.header-bar {
+    position: relative;
+    background: linear-gradient(110deg, #ffdd00 0%, #facc15 62%, #111113 62.3%, #09090b 100%);
+    border-left: 8px solid #09090b;
+    border-bottom: 4px solid #ffdd00;
+    padding: 26px 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 26px;
+    clip-path: polygon(0 0, 100% 0, 98% 100%, 0% 100%);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+}
+
+.header-bar::after {
+    content: "SV";
+    position: absolute;
+    left: 43%;
+    top: -18px;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 130px;
+    font-style: italic;
+    color: rgba(9, 9, 11, 0.14);
+    letter-spacing: -8px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #09090b;
+    color: #ffdd00;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 11px;
+    font-style: italic;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    margin-bottom: 6px;
+    clip-path: polygon(6% 0, 100% 0, 94% 100%, 0% 100%);
+}
+
+.header-bar h1 {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 28px;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #09090b;
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.4);
+}
+
+.btn-back-home {
+    background-color: #ffdd00;
+    color: #09090b;
+    text-decoration: none;
+    font-family: 'Arial Black', sans-serif;
+    font-style: italic;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 13px 24px;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+    z-index: 2;
+}
+
+.btn-back-home:hover {
+    background-color: #ffffff;
+    transform: translateX(-3px);
+}
+
+/* Полоса быстрого добавления машины */
+.add-car-bar {
+    display: flex;
+    gap: 12px;
+    background-color: #111114;
+    border: 2px solid #ffdd00;
+    border-left: 6px solid #ffdd00;
+    padding: 16px;
+    margin-bottom: 26px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+}
+
+.add-car-bar input {
+    flex: 1;
+    padding: 13px 16px;
+    background-color: #09090b;
+    border: 1px solid #3f3f46;
+    border-left: 4px solid #ffdd00;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    outline: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.add-car-bar input:focus {
+    border-color: #ffdd00;
+    background-color: #18181b;
+}
+
+.btn-add-car {
+    background-color: #ffdd00;
+    color: #09090b;
+    border: none;
+    padding: 0 30px;
+    font-family: 'Arial Black', sans-serif;
+    font-style: italic;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-add-car:hover {
+    background-color: #ffffff;
+    transform: translateX(3px);
+}
+
+/* Таблица */
+.table-wrapper {
+    background-color: #111114;
+    border-top: 5px solid #ffdd00;
+    border-bottom: 5px solid #ffdd00;
+    border-left: 2px solid #27272a;
+    border-right: 2px solid #27272a;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background-color: #09090b;
+    border-bottom: 3px solid #ffdd00;
+}
+
+th {
+    padding: 16px 20px;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 12px;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #ffdd00;
+}
+
+td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #27272a;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background-color: rgba(255, 221, 0, 0.08);
+}
+
+.id-badge {
+    display: inline-block;
+    background-color: #ffdd00;
+    color: #09090b;
+    font-family: 'Arial Black', sans-serif;
+    font-style: italic;
+    padding: 4px 12px;
+    font-size: 13px;
+    clip-path: polygon(15% 0, 100% 0, 85% 100%, 0% 100%);
+}
+
+.car-name {
+    font-family: 'Arial Black', sans-serif;
+    font-style: italic;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+.btn-delete {
+    background-color: #18181b;
+    color: #ff4444;
+    border: 1px solid #ff4444;
+    padding: 7px 18px;
+    font-family: 'Arial Black', sans-serif;
+    font-style: italic;
+    font-size: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+    transition: all 0.15s ease;
+}
+
+.btn-delete:hover {
+    background-color: #ff4444;
+    color: #09090b;
+}
+
+.empty-row {
+    text-align: center;
+    padding: 40px;
+    color: #a1a1aa;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
